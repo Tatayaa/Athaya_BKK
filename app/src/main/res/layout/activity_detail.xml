@@ -51,10 +51,17 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:id="@+id/tvTiltle"
+                    android:id="@+id/tvTitle"
                     android:textColor="@color/text_main"
                     android:textSize="22sp"
                     android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/tvSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/bkk_blue"
+                    android:textSize="15sp" />
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -92,7 +99,43 @@
             android:id="@+id/progress"
             android:layout_gravity="center"/>
         <LinearLayout
-            android:layout_width=""
-            android:layout_height=""
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/errorView"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp"
+            android:visibility="gone">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/tvError"
+                android:gravity="center"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp"/>
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/btnRetry"
+                android:layout_marginTop="12dp"
+                android:text="@string/coba_lagi"/>
+        </LinearLayout>
     </FrameLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/applyBar"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:id="@+id/btnApply"
+            android:text="@string/lamar_lewat_bkk"
+            android:textSize="15sp"/>
+
+    </LinearLayout>
 </LinearLayout>

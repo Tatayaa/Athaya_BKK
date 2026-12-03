@@ -17,10 +17,10 @@ import com.thaya.bkk.util.setTextOrHide
 import com.thaya.bkk.util.tanggalIndo
 
 class LowonganAdapter(private val onClick: (Lowongan) -> Unit) :
-    ListAdapter<Lowongan, LowonganAdapter.VH>(DIFF) {
+    ListAdapter<Lowongan, LowonganAdapter.VH>(Diff) {
     class VH(view: View) : RecyclerView.ViewHolder(view) {
         val ivLogo: ImageView = view.findViewById(R.id.ivLogo)
-        val tvTitle: TextView = view.findViewById(R.id.tvTiltle)
+        val tvTitle: TextView = view.findViewById(R.id.tvTitle)
         val tvCompany: TextView = view.findViewById(R.id.tvCompany)
         val tvMeta: TextView = view.findViewById(R.id.tvMeta)
         val tvSalary: TextView = view.findViewById(R.id.tvSalary)
@@ -116,8 +116,8 @@ class PerusahaanAdapter(private val onClick: (Perusahaan) -> Unit) :
         }
     }
 
-    object Diff : DiffUtil.itemCallback<Perusahaan>(){
-        override fun areItemsTheSame(a: Perusahaan, b: Perusahaan) = a.id == b.id
-        override fun areItemTheSame(a: Perusahaan, b: Perusahaan) = a == b
+    object Diff : DiffUtil.ItemCallback<Perusahaan>(){
+        override fun areItemsTheSame(a: Perusahaan, b: Perusahaan): Boolean = a.id == b.id
+        override fun areContentsTheSame(a: Perusahaan, b: Perusahaan): Boolean= a == b
     }
 }
