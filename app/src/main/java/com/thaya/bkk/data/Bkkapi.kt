@@ -26,7 +26,8 @@ interface BkkApi {
     suspend fun companies(
         @Query("page") page: Int = 1,
         @Query("per_page") perPage: Int = 10,
-        @Query("q") q: String? = null
+        @Query("q") q: String? = null,
+        @Query("city") city: String? = null
     ): ListResponse<Perusahaan>
 
     @GET("companies/{id}")
